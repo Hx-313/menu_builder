@@ -1,0 +1,109 @@
+{
+  "_description": "Copy-paste JSON bodies for every mutating menu endpoint. Query params are shown in the endpoint keys. Base host is the deployed onlineorder.pk domain (see admin_panel_api/.vscode/sftp.json).",
+
+  "POST /menu/add_categories.php?outletId=<OUTLET_ID>": {
+    "name": "Burgers",
+    "type": "food",
+    "status": "active",
+    "image_url": "uploads/category/burgers.webp",
+    "timings": {
+      "MONDAY":    [{ "opening": "10:00", "closing": "23:00" }],
+      "TUESDAY":   [{ "opening": "10:00", "closing": "23:00" }],
+      "WEDNESDAY": [{ "opening": "10:00", "closing": "23:00" }],
+      "THURSDAY":  [{ "opening": "10:00", "closing": "23:00" }],
+      "FRIDAY":    [{ "opening": "10:00", "closing": "14:00" },
+                    { "opening": "16:00", "closing": "23:59" }],
+      "SATURDAY":  [{ "opening": "10:00", "closing": "23:59" }],
+      "SUNDAY":    [{ "opening": "10:00", "closing": "23:00" }]
+    }
+  },
+
+  "POST /menu/update_category.php?categoryId=<CATEGORY_ID>": {
+    "name": "Signature Burgers",
+    "status": "active",
+    "position": 2,
+    "timings": {
+      "SUNDAY": [{ "opening": "24 Hours", "closing": "24 Hours" }]
+    }
+  },
+
+  "POST /menu/add_product.php?outletId=<OUTLET_ID>&categoryId=<CATEGORY_ID>": {
+    "name": "Zinger Burger",
+    "description": "Crispy chicken fillet, lettuce, mayo",
+    "imageUrl": "uploads/product/zinger.webp",
+    "status": "active",
+    "price_delivery":   750,
+    "price_collection": 700,
+    "price_dinein":     700,
+    "modifiers": [
+      {
+        "modifier_id": "<EXISTING_OUTLET_MODIFIER_UUID>",
+        "name": "Add-ons",
+        "selection_type": "multiple",
+        "min_select": 0,
+        "max_select": 3,
+        "position": 1
+      },
+      {
+        "modifier_id": "<EXISTING_OUTLET_MODIFIER_UUID_2>",
+        "name": "Drink upgrade",
+        "selection_type": "single",
+        "min_select": 0,
+        "max_select": 1,
+        "position": 2
+      }
+    ]
+  },
+
+  "POST /menu/update_product.php?productId=<PRODUCT_ID>": {
+    "name": "Zinger Burger (Large)",
+    "price_delivery": 850,
+    "price_collection": 800,
+    "price_dinein": 800,
+    "modifiers": [
+      {
+        "modifier_id": "<OUTLET_MODIFIER_UUID>",
+        "display_name": "Add-ons",
+        "selection_type": "multiple",
+        "min_select": 0,
+        "max_select": 3,
+        "position": 1
+      }
+    ]
+  },
+
+  "POST /menu/add_modifier.php?outletId=<OUTLET_ID>": {
+    "name": "Add-ons",
+    "options": [
+      { "name": "Extra Cheese",   "price": 150, "position": 1 },
+      { "name": "Extra Patty",    "price": 300, "position": 2 },
+      { "name": "Jalapenos",      "price":  80, "position": 3 }
+    ]
+  },
+
+  "POST /menu/add_modifier.php?outletId=<OUTLET_ID>&modifierId=<MODIFIER_ID>": {
+    "name": "Add-ons",
+    "options": [
+      { "option_id": "<EXISTING_OPTION_ID>", "name": "Extra Cheese", "price": 200, "position": 1 },
+      { "name": "New Sauce", "price": 50, "position": 2 }
+    ],
+    "_note": "Options not present here will be DELETED from the modifier."
+  },
+
+  "POST /menu/duplicate_menu.php": {
+    "source_outlet_id": "<SRC_OUTLET_ID>",
+    "target_outlet_id": "<DST_OUTLET_ID>",
+    "replace_existing": false
+  },
+
+  "POST /images/upload_image.php (multipart/form-data)": {
+    "_note": "Not JSON — send as multipart/form-data.",
+    "image":     "<binary file>",
+    "type":      "product",
+    "entity_id": "<PRODUCT_ID>"
+  },
+
+  "GET /menu/get_pos_menu.php?outletId=<OUTLET_ID>&syncToken=<PREVIOUS_TOKEN>": {
+    "_note": "No body. Send previous sync_token as query param OR as `If-None-Match` header. Response has {not_modified:true, data:null} if unchanged."
+  }
+}

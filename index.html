@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu Builder</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="templates/template-1.css">
+</head>
+<body>
+
+  <!-- Inline SVG icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.2A10 10 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3 3.7"/><path d="M6.6 6.6C3.5 8.2 2 12 2 12s3.5 7 10 7c1.6 0 3-.3 4.3-.9"/><circle cx="12" cy="12" r="2.5"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></symbol>
+      <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.2"/><circle cx="9" cy="12" r="1.2"/><circle cx="9" cy="18" r="1.2"/><circle cx="15" cy="6" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="15" cy="18" r="1.2"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 21v-5h5"/></symbol>
+      <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="9" rx="1"/><rect x="7" y="15" width="10" height="6"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 4v12"/><path d="M6 10l6-6 6 6"/><path d="M4 20h16"/></symbol>
+      <symbol id="i-restore" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M6 6v13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V6"/><path d="M10 11v5M14 11v5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4 10-10"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">m</span>
+      <span>Menu Builder</span>
+    </div>
+    <ol class="steps" id="steps">
+      <li data-step="pick"   class="active"><span class="num">1</span> Outlet</li>
+      <li data-step="brand"><span class="num">2</span> Branding</li>
+      <li data-step="editor"><span class="num">3</span> Menu &amp; Export</li>
+    </ol>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost" id="btn-restart" hidden>
+        <svg class="i i-14"><use href="#i-refresh"/></svg>
+        Start over
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ SCREEN 1: PICK PARTNER + OUTLET ============ -->
+    <section id="screen-pick" class="screen active">
+      <div class="screen-header">
+        <h1>Choose a partner and outlet</h1>
+        <p class="muted">Pick the outlet you want to build a printable menu for.</p>
+      </div>
+
+      <div class="pick-layout">
+        <div class="pick-col">
+          <div class="col-head">
+            <h2>Partners</h2>
+            <div class="search">
+              <svg class="i i-14"><use href="#i-search"/></svg>
+              <input type="search" id="partner-search" placeholder="Search partners…" aria-label="Search partners">
+            </div>
+          </div>
+          <div id="partners-list" class="cards">
+            <div class="loader">Loading partners</div>
+          </div>
+        </div>
+
+        <div class="pick-col">
+          <div class="col-head">
+            <h2>Outlets</h2>
+            <div class="search">
+              <svg class="i i-14"><use href="#i-search"/></svg>
+              <input type="search" id="outlet-search" placeholder="Search outlets…" aria-label="Search outlets" disabled>
+            </div>
+          </div>
+          <div id="outlets-list" class="cards">
+            <div class="empty">Select a partner to see its outlets.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 2: BRANDING ============ -->
+    <section id="screen-brand" class="screen">
+      <div class="screen-header">
+        <button class="btn btn-ghost btn-back" data-goto="pick">
+          <svg class="i i-14"><use href="#i-arrow-left"/></svg>
+          Back
+        </button>
+        <h1>Branding</h1>
+        <p class="muted" id="brand-outlet-label"></p>
+      </div>
+
+      <div class="brand-layout">
+
+        <div class="brand-form">
+          <div class="field">
+            <label>Logo</label>
+            <div class="logo-picker">
+              <div class="logo-preview" id="logo-preview">
+                <span>No logo</span>
+              </div>
+              <div class="logo-actions">
+                <label class="btn">
+                  <svg class="i i-14"><use href="#i-upload"/></svg>
+                  Upload new logo
+                  <input type="file" id="logo-input" accept="image/*" hidden>
+                </label>
+                <button class="btn btn-ghost" id="logo-use-existing">
+                  <svg class="i i-14"><use href="#i-restore"/></svg>
+                  Use outlet's saved logo
+                </button>
+                <p class="hint">PNG, JPG or WebP. Uploaded here only — does not change the outlet record.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="input-headline">Headline</label>
+            <input type="text" id="input-headline" placeholder="e.g. The Broadway Diner">
+          </div>
+
+          <div class="field">
+            <label for="input-tagline">Tagline</label>
+            <input type="text" id="input-tagline" placeholder="e.g. Classic American comfort food since 2012">
+          </div>
+
+          <div class="field">
+            <label>Color scheme <span class="badge" id="palette-source">auto</span></label>
+            <div class="palette" id="palette-swatches"></div>
+
+            <details class="palette-custom">
+              <summary>Customize colors</summary>
+              <div class="palette-inputs">
+                <label>Accent   <input type="color" id="color-primary"></label>
+                <label>Heading  <input type="color" id="color-heading"></label>
+                <label>Text     <input type="color" id="color-text"></label>
+                <label>Paper    <input type="color" id="color-paper"></label>
+              </div>
+            </details>
+          </div>
+
+          <div class="field field-inline">
+            <label for="input-currency">Currency</label>
+            <input type="text" id="input-currency" maxlength="4" value="Rs.">
+          </div>
+
+          <div class="brand-cta">
+            <button class="btn btn-primary btn-lg" id="btn-continue-brand">
+              Continue to menu
+              <svg class="i i-14"><use href="#i-arrow-right"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="brand-preview">
+          <div class="paper paper-cover paper-cover-preview" id="cover-preview">
+            <!-- filled by app.js -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 3: MENU EDITOR + PREVIEW ============ -->
+    <section id="screen-editor" class="screen">
+      <div class="editor-layout">
+
+        <aside class="edit-panel">
+          <div class="edit-head">
+            <button class="btn btn-ghost btn-back" data-goto="brand">
+              <svg class="i i-14"><use href="#i-arrow-left"/></svg>
+              Branding
+            </button>
+            <div>
+              <h2 id="edit-outlet-name">Menu</h2>
+              <p class="muted small" id="edit-outlet-sub"></p>
+            </div>
+          </div>
+
+          <div class="edit-controls">
+            <label class="control">
+              Price to show
+              <select id="price-type">
+                <option value="dinein">Dine-in</option>
+                <option value="delivery">Delivery</option>
+                <option value="collection">Collection</option>
+              </select>
+            </label>
+
+            <label class="control">
+              Template
+              <select id="template-picker">
+                <option value="template-1">Template 1 — Classic</option>
+              </select>
+            </label>
+
+            <label class="control control-check">
+              <input type="checkbox" id="opt-show-descriptions" checked>
+              Show descriptions
+            </label>
+
+            <label class="control control-check">
+              <input type="checkbox" id="opt-show-images">
+              Show product images
+            </label>
+
+            <label class="control control-check">
+              <input type="checkbox" id="opt-show-mods" checked>
+              Show modifiers &amp; options
+            </label>
+          </div>
+
+          <div class="edit-list-head">
+            <h3>Categories</h3>
+            <p class="hint">Drag the handle to reorder. Click any name or price to edit.</p>
+          </div>
+
+          <div id="edit-list" class="edit-list">
+            <div class="loader">Loading menu</div>
+          </div>
+        </aside>
+
+        <div class="preview-wrap">
+          <div class="preview-toolbar">
+            <div class="preview-zoom">
+              <button class="icon-btn" id="zoom-out" title="Zoom out" aria-label="Zoom out">
+                <svg class="i i-14"><use href="#i-minus"/></svg>
+              </button>
+              <span id="zoom-label">100%</span>
+              <button class="icon-btn" id="zoom-in" title="Zoom in" aria-label="Zoom in">
+                <svg class="i i-14"><use href="#i-plus"/></svg>
+              </button>
+            </div>
+            <div class="preview-actions">
+              <button class="btn btn-ghost" id="btn-reset">
+                <svg class="i i-14"><use href="#i-refresh"/></svg>
+                Reset changes
+              </button>
+              <button class="btn btn-accent" id="btn-print">
+                <svg class="i i-14"><use href="#i-printer"/></svg>
+                Save as PDF
+              </button>
+            </div>
+          </div>
+
+          <div class="preview-scroll">
+            <div id="preview" class="preview">
+              <!-- pages rendered here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Vendor libs (small, self-contained). SRI-pinned so a CDN compromise cannot swap scripts. -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/colorthief@2.4.0/dist/color-thief.umd.js"
+    integrity="sha384-ZkLR4RZXZ2JWJPEflQmS8WA93TozFLyxZwFHAny12Of6jNKBDWeEx8OF7r1Hg51r"
+    crossorigin="anonymous"></script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"
+    integrity="sha384-HZZ/fukV+9G8gwTNjN7zQDG0Sp7MsZy5DDN6VfY3Be7V9dvQpEpR2jF2HlyFUUjU"
+    crossorigin="anonymous"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
